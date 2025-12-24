@@ -18,7 +18,7 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -70,8 +70,8 @@ public class ModModelProvider extends ModelProvider {
     }
 
     private void generateGlowingColoredItem(ItemModelGenerators itemModels, Item coloredItem) {
-        ResourceLocation resourceLocation1 = itemModels.createFlatItemModel(coloredItem, ModelTemplates.FLAT_ITEM);
-        ResourceLocation resourceLocation2 = GLOWING_ITEM.create(coloredItem, TextureMapping.layered(
+        Identifier resourceLocation1 = itemModels.createFlatItemModel(coloredItem, ModelTemplates.FLAT_ITEM);
+        Identifier resourceLocation2 = GLOWING_ITEM.create(coloredItem, TextureMapping.layered(
                         ModelLocationUtils.getModelLocation(coloredItem).withSuffix("_without_glow"),
                         ModelLocationUtils.getModelLocation(coloredItem).withSuffix("_glow")
                 ),itemModels.modelOutput
@@ -92,12 +92,12 @@ public class ModModelProvider extends ModelProvider {
     }
 
     private void generateColoredRopeArrowItem(ItemModelGenerators itemModels, Item coloredItem) {
-        ResourceLocation resourceLocation1 = ROPE_ARROW_ITEM.create(coloredItem, TextureMapping.layered(
+        Identifier resourceLocation1 = ROPE_ARROW_ITEM.create(coloredItem, TextureMapping.layered(
                         ModelLocationUtils.getModelLocation(coloredItem),
                         ModelLocationUtils.getModelLocation(coloredItem).withSuffix("_head")
                 ),itemModels.modelOutput
         );
-        ResourceLocation resourceLocation2 = GLOWING_ROPE_ARROW_ITEM.create(coloredItem, TextureMapping.layered(
+        Identifier resourceLocation2 = GLOWING_ROPE_ARROW_ITEM.create(coloredItem, TextureMapping.layered(
                         ModelLocationUtils.getModelLocation(coloredItem),
                         ModelLocationUtils.getModelLocation(coloredItem).withSuffix("_head"),
                         ModelLocationUtils.getModelLocation(coloredItem).withSuffix("_glow")

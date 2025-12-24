@@ -5,7 +5,7 @@ import me.inkblindcat.coloredropes.entity.ColoredRopeArrowEntity;
 import me.inkblindcat.coloredropes.util.DataComponentsUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;

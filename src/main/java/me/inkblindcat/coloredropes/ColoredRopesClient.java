@@ -7,10 +7,9 @@ import me.inkblindcat.coloredropes.entity.client.ColoredRopeArrowRenderer;
 import me.inkblindcat.coloredropes.registries.ModBlocks;
 import me.inkblindcat.coloredropes.registries.ModEntities;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -58,7 +57,7 @@ public class ColoredRopesClient {
     @SubscribeEvent
     public static void registerItemTintSources(RegisterColorHandlersEvent.ItemTintSources event) {
         event.register(
-                ResourceLocation.fromNamespaceAndPath(ColoredRopes.MODID, "colored_item_tint_source"),
+                Identifier.fromNamespaceAndPath(ColoredRopes.MODID, "colored_item_tint_source"),
                 ColoredItemTintSource.CODEC
         );
     }
@@ -66,7 +65,7 @@ public class ColoredRopesClient {
     @SubscribeEvent
     public static void registerConditionalItemModelProperties(RegisterConditionalItemModelPropertyEvent event) {
         event.register(
-                ResourceLocation.fromNamespaceAndPath(ColoredRopes.MODID, "is_glow_item"),
+                Identifier.fromNamespaceAndPath(ColoredRopes.MODID, "is_glow_item"),
                 IsGlowItem.MAP_CODEC
         );
     }

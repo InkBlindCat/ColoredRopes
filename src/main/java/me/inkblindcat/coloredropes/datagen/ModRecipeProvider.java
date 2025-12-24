@@ -12,8 +12,8 @@ import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -220,30 +220,30 @@ public class ModRecipeProvider extends RecipeProvider {
 
 
     protected static ResourceKey<Recipe<?>> getColoredRecipeResourceKey(ItemLike result, DyeColor color) {
-        ResourceLocation resourceLocation = ResourceLocation.fromNamespaceAndPath(
+        Identifier resourceLocation = Identifier.fromNamespaceAndPath(
                 ColoredRopes.MODID,
                 getItemName(result) + "_" + color.getName());
         return ResourceKey.create(Registries.RECIPE, resourceLocation);
     }
 
     protected static ResourceKey<Recipe<?>> getConversionColoredRecipeResourceKey(ItemLike result, DyeColor color, String ingredientName) {
-        ResourceLocation resourceLocation = ResourceLocation.fromNamespaceAndPath(
+        Identifier resourceLocation = Identifier.fromNamespaceAndPath(
                 ColoredRopes.MODID,
                 getItemName(result) + "_" + color.getName() + "_from_" + ingredientName);
         return ResourceKey.create(Registries.RECIPE, resourceLocation);
     }
 
     protected static ResourceKey<Recipe<?>> withPrefix(ResourceKey<Recipe<?>> recipeKey, String prefix) {
-        ResourceLocation originalLocation = recipeKey.location();
-        ResourceLocation prefixedLocation = ResourceLocation.fromNamespaceAndPath(
+        Identifier originalLocation = recipeKey.identifier();
+        Identifier prefixedLocation = Identifier.fromNamespaceAndPath(
                 originalLocation.getNamespace(),
                 prefix + "_" + originalLocation.getPath());
         return ResourceKey.create(Registries.RECIPE, prefixedLocation);
     }
 
     protected static ResourceKey<Recipe<?>> withSuffix(ResourceKey<Recipe<?>> recipeKey, String suffix) {
-        ResourceLocation originalLocation = recipeKey.location();
-        ResourceLocation suffixedLocation = ResourceLocation.fromNamespaceAndPath(
+        Identifier originalLocation = recipeKey.identifier();
+        Identifier suffixedLocation = Identifier.fromNamespaceAndPath(
                 originalLocation.getNamespace(),
                 originalLocation.getPath() + "_" + suffix);
         return ResourceKey.create(Registries.RECIPE, suffixedLocation);

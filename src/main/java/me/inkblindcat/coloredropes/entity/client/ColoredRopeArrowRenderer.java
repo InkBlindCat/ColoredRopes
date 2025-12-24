@@ -5,18 +5,18 @@ import me.inkblindcat.coloredropes.entity.ColoredRopeArrowEntity;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ArrowRenderState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class ColoredRopeArrowRenderer extends ArrowRenderer<ColoredRopeArrowEntity, ArrowRenderState> {
 
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ColoredRopes.MODID, "textures/entity/projectiles/colored_rope_arrow.png");
+    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ColoredRopes.MODID, "textures/entity/projectiles/colored_rope_arrow.png");
 
     public ColoredRopeArrowRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    protected ResourceLocation getTextureLocation(ArrowRenderState renderState) {
+    protected Identifier getTextureLocation(ArrowRenderState renderState) {
         return TEXTURE;
     }
 
